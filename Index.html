@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Julie Daniaud — Social Media & Community Manager</title>
+  <meta name="description" content="Social Media & Community Manager. Stratégie, contenus, community management et reporting." />
+
+  <!-- Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green:#0F3D33;
+      --green-2:#E7EFEA;
+      --ink:#111111;
+      --text:#5B5F5E;
+      --paper:#F7F6F2;
+      --line: rgba(17,17,17,.12);
+      --shadow: 0 20px 50px rgba(17,17,17,.08);
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .pill{
+      display:inline-flex; align-items:center; gap:.55rem;
+      border:1px solid var(--line);
+      background:rgba(247,246,242,.75);
+      padding:.45rem .75rem;
+      border-radius:999px;
+      font-size:.9rem;
+      color:var(--text);
+    }
+    .dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--green)}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(14px);
+      background:rgba(247,246,242,.82);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+    }
+    .brand{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700;
+      letter-spacing:.2px;
+      font-size:1.35rem;
+    }
+    .links{display:flex; gap:18px; align-items:center}
+    .links a{
+      font-size:.95rem;
+      color:rgba(17,17,17,.82);
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    .links a:hover{background:rgba(15,61,51,.08)}
+    .cta{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--green);
+      background:var(--green);
+      color:white;
+      font-weight:600;
+      font-size:.95rem;
+    }
+    .cta.secondary{
+      background:transparent;
+      color:var(--green);
+    }
+    .burger{display:none}
+
+    .hero{padding:56px 0 28px}
+    .grid{
+      display:grid; grid-template-columns: 1.25fr .75fr; gap:28px;
+      align-items:start;
+    }
+    h1{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700;
+      font-size: clamp(2.55rem, 5vw, 4rem);
+      line-height:1.03;
+      margin:18px 0 14px;
+      letter-spacing:-.2px;
+    }
+    .lead{
+      color:var(--text);
+      font-size:1.07rem;
+      max-width:55ch;
+      margin:0 0 24px;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .card{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .profile{
+      padding:22px;
+      background:linear-gradient(180deg, var(--green-2), rgba(231,239,234,.35));
+    }
+    .avatar{
+      width:100%;
+      aspect-ratio: 4/5;
+      border-radius:16px;
+      background:
+        radial-gradient(70% 60% at 35% 25%, rgba(15,61,51,.25), transparent 60%),
+        linear-gradient(135deg, rgba(17,17,17,.08), rgba(17,17,17,.02));
+      border:1px solid rgba(17,17,17,.10);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(17,17,17,.55);
+      font-size:.95rem;
+      text-align:center;
+      padding:16px;
+    }
+    .kpis{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .kpi{
+      background:rgba(247,246,242,.85);
+      border:1px solid rgba(17,17,17,.10);
+      border-radius:14px;
+      padding:12px 12px;
+    }
+    .kpi b{display:block; font-size:1.05rem}
+    .kpi span{display:block; color:var(--text); font-size:.9rem}
+
+    section{padding:54px 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+      margin-bottom:18px;
+    }
+    h2{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700;
+      letter-spacing:-.15px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      margin:0;
+    }
+    .subhead{
+      color:var(--text);
+      max-width:65ch;
+      margin:0;
+      font-size:1rem;
+    }
+
+    .trust{
+      background:var(--green-2);
+      border-top:1px solid rgba(17,17,17,.08);
+      border-bottom:1px solid rgba(17,17,17,.08);
+    }
+    .logos{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap:12px;
+      padding:18px 0 4px;
+    }
+    .logo{
+      height:56px;
+      border:1px dashed rgba(17,17,17,.18);
+      border-radius:14px;
+      background:rgba(247,246,242,.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:rgba(17,17,17,.55);
+      font-weight:600;
+      letter-spacing:.2px;
+      font-size:.9rem;
+      text-transform:uppercase;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .service{padding:18px}
+    .service h3{margin:0 0 8px; font-size:1.05rem; letter-spacing:.1px}
+    .service p{margin:0; color:var(--text)}
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .step{padding:18px}
+    .step .n{
+      width:34px;height:34px;border-radius:12px;
+      background:rgba(15,61,51,.10);
+      border:1px solid rgba(15,61,51,.18);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--green);
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    .step h3{margin:0 0 6px; font-size:1.05rem}
+    .step p{margin:0; color:var(--text)}
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .project{padding:18px}
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-size:.85rem;
+      color:rgba(17,17,17,.72);
+      border:1px solid rgba(17,17,17,.12);
+      background:rgba(247,246,242,.65);
+      padding:6px 10px;
+      border-radius:999px;
+    }
+    .project h3{margin:0 0 6px; font-size:1.1rem}
+    .project p{margin:0; color:var(--text)}
+    .project .meta{margin-top:10px; color:rgba(17,17,17,.72); font-size:.95rem}
+    .project .tools{margin-top:10px; color:var(--text); font-size:.95rem}
+
+    .posts{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .post{padding:18px}
+    .post h3{margin:0 0 8px; font-size:1.05rem}
+    .post p{margin:0 0 14px; color:var(--text)}
+    .read{
+      display:inline-flex; align-items:center; gap:8px;
+      color:var(--green);
+      font-weight:600;
+      font-size:.95rem;
+    }
+
+    .contact{
+      background:linear-gradient(180deg, rgba(231,239,234,.85), rgba(247,246,242,.85));
+      border-top:1px solid rgba(17,17,17,.08);
+    }
+    form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+    label{display:block; font-size:.9rem; color:rgba(17,17,17,.78); margin-bottom:6px}
+    input, textarea{
+      width:100%;
+      border:1px solid rgba(17,17,17,.16);
+      border-radius:12px;
+      padding:12px 12px;
+      font:inherit;
+      background:white;
+    }
+    textarea{min-height:120px; grid-column:1 / -1; resize:vertical}
+    .full{grid-column:1 / -1}
+    footer{
+      padding:22px 0 34px;
+      color:rgba(17,17,17,.65);
+      font-size:.95rem;
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;
+      border-top:1px solid rgba(17,17,17,.10);
+      padding-top:18px;
+    }
+    .social{display:flex; gap:12px}
+    .social a{padding:8px 10px;border-radius:10px}
+    .social a:hover{background:rgba(15,61,51,.08)}
+
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .logos{grid-template-columns: repeat(3, 1fr)}
+      .cards{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .posts{grid-template-columns:1fr}
+      form{grid-template-columns:1fr}
+      .links{display:none}
+      .burger{display:inline-flex; gap:10px; align-items:center; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.55)}
+      .burger span{width:18px; height:2px; background:rgba(17,17,17,.7); display:block; position:relative}
+      .burger span:before,.burger span:after{content:""; position:absolute; left:0; width:18px; height:2px; background:rgba(17,17,17,.7)}
+      .burger span:before{top:-6px}
+      .burger span:after{top:6px}
+      .mobile-menu{
+        display:none;
+        border-top:1px solid var(--line);
+        padding:10px 0 16px;
+      }
+      .mobile-menu a{
+        display:block;
+        padding:12px 10px;
+        border-radius:12px;
+        color:rgba(17,17,17,.82);
+      }
+      .mobile-menu a:hover{background:rgba(15,61,51,.08)}
+      .mobile-menu .cta{width:100%}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="nav" role="navigation" aria-label="Navigation principale">
+      <div class="brand">Julie Daniaud</div>
+
+      <nav class="links" aria-label="Liens">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#blog">Blog</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#blog">Blog</a>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="pill"><span class="dot"></span> Social Media & Community Management</div>
+          <h1>Stratégie social media et communautés qui comptent.</h1>
+          <p class="lead">
+            J’accompagne les entreprises et petites marques dans le développement de leur présence digitale :
+            stratégie, contenus, animation et pilotage des performances.
+          </p>
+          <div class="hero-actions">
+            <a class="cta" href="#portfolio">Découvrir mon travail</a>
+            <a class="cta secondary" href="#apropos">En savoir plus</a>
+          </div>
+        </div>
+
+        <aside class="card profile" aria-label="Encart profil">
+          <div class="avatar">Visuel de profil<br/>(photo à intégrer)</div>
+          <div class="kpis" aria-label="Points clés">
+            <div class="kpi"><b>8 ans</b><span>d’expérience</span></div>
+            <div class="kpi"><b>Freelance</b><span>depuis 2024</span></div>
+            <div class="kpi"><b>Canva</b><span>production contenu</span></div>
+            <div class="kpi"><b>Trello + IA</b><span>organisation & optimisation</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Ils m’ont fait confiance">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill" style="background:rgba(247,246,242,.6)"><span class="dot"></span> Confiance</p>
+          <h2>Ils m’ont fait confiance</h2>
+        </div>
+        <p class="subhead">Quelques références. Logos en noir et blanc recommandés.</p>
+      </div>
+
+      <div class="logos" aria-label="Logos clients">
+        <div class="logo">Batribox</div>
+        <div class="logo">monCEP</div>
+        <div class="logo">Hexoskin</div>
+        <div class="logo">La FIPF</div>
+        <div class="logo">Gamblin</div>
+        <div class="logo">Jabra</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill"><span class="dot"></span> Services</p>
+          <h2>Ce que je fais</h2>
+        </div>
+        <p class="subhead">Un cadre clair, des contenus cohérents, et un suivi lisible.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card service">
+          <h3>Stratégie & ligne éditoriale</h3>
+          <p>Positionnement, objectifs, planning, formats, ton de marque et recommandations concrètes.</p>
+        </div>
+        <div class="card service">
+          <h3>Création & production de contenu</h3>
+          <p>Idées, scripts, visuels, rédaction et déclinaisons multi-plateformes, adaptés aux codes.</p>
+        </div>
+        <div class="card service">
+          <h3>Community management & reporting</h3>
+          <p>Animation, modération, veille, bilans mensuels et optimisations continues.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="card step">
+          <div class="n">1</div>
+          <h3>Cadrage</h3>
+          <p>Audit rapide, objectifs et organisation du projet sur Trello.</p>
+        </div>
+        <div class="card step">
+          <div class="n">2</div>
+          <h3>Production</h3>
+          <p>Création des contenus sur Canva et déclinaisons selon les formats des plateformes.</p>
+        </div>
+        <div class="card step">
+          <div class="n">3</div>
+          <h3>Optimisation</h3>
+          <p>Analyse des performances, ajustements continus et appui des outils d’IA pour affiner les contenus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos" aria-label="À propos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill"><span class="dot"></span> À propos</p>
+          <h2>Une approche structurée, orientée efficacité.</h2>
+        </div>
+        <p class="subhead">Organisation claire, production efficace et méthode collaborative.</p>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <p style="margin:0; color:var(--text); max-width:90ch">
+          Social Media & Community Manager, j’aide les marques à gagner en clarté, en régularité et en impact sur les réseaux sociaux.
+          Le travail s’appuie sur des outils simples et maîtrisés : Trello pour le suivi des missions, Canva pour la création de contenus,
+          et des formations en intelligence artificielle pour renforcer l’idéation et l’optimisation éditoriale.
+        </p>
+
+        <div class="tagrow" aria-label="Points clés" style="margin-top:14px">
+          <span class="tag">Objectifs & plan d’action</span>
+          <span class="tag">Ton de marque cohérent</span>
+          <span class="tag">Formats performants</span>
+          <span class="tag">Reporting lisible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" aria-label="Portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill"><span class="dot"></span> Portfolio</p>
+          <h2>Quelques missions</h2>
+        </div>
+        <p class="subhead">Des exemples de formats et de livrables. Les résultats chiffrés peuvent être ajoutés si disponibles.</p>
+      </div>
+
+      <div class="projects">
+        <article class="card project">
+          <h3>Batribox — Stratégie & animation</h3>
+          <p>Structuration de la présence social media et animation régulière, avec une ligne éditoriale claire.</p>
+          <div class="meta"><b>Livrables :</b> audit, planning, templates, reporting</div>
+          <div class="tools"><b>Outils :</b> Trello · Canva · IA (idéation / optimisation)</div>
+          <div class="tagrow">
+            <span class="tag">Ligne éditoriale</span><span class="tag">Calendrier</span><span class="tag">Community</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3>monCEP — Contenu & community management</h3>
+          <p>Production de contenus et animation de communauté, avec des déclinaisons adaptées aux plateformes.</p>
+          <div class="meta"><b>Livrables :</b> contenus, guidelines, reporting</div>
+          <div class="tools"><b>Outils :</b> Trello · Canva · IA (idéation / optimisation)</div>
+          <div class="tagrow">
+            <span class="tag">Création</span><span class="tag">Engagement</span><span class="tag">Optimisation</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3>Jabra — Contenus & déclinaisons</h3>
+          <p>Conception de contenus social media et déclinaisons formatées selon les usages des réseaux.</p>
+          <div class="meta"><b>Livrables :</b> déclinaisons, copy, recommandations</div>
+          <div class="tools"><b>Outils :</b> Canva · IA (angles / variantes)</div>
+          <div class="tagrow">
+            <span class="tag">Formats</span><span class="tag">Copywriting</span><span class="tag">Brand consistency</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3>Hexoskin — Valorisation produit</h3>
+          <p>Mise en avant des bénéfices produit et production de contenus pédagogiques pour soutenir la visibilité.</p>
+          <div class="meta"><b>Livrables :</b> contenus, posts pédagogiques, reporting</div>
+          <div class="tools"><b>Outils :</b> Trello · Canva</div>
+          <div class="tagrow">
+            <span class="tag">Éducation</span><span class="tag">Contenu</span><span class="tag">Pilotage</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" aria-label="Blog">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill"><span class="dot"></span> Blog</p>
+          <h2>Conseils pour structurer sa présence en ligne</h2>
+        </div>
+        <p class="subhead">Articles courts, concrets, orientés PME.</p>
+      </div>
+
+      <div class="posts">
+        <article class="card post">
+          <h3>Ce qui compte vraiment pour une PME</h3>
+          <p>Priorités, cadence, formats et critères simples pour progresser sans s’éparpiller.</p>
+          <a class="read" href="#contact">Me contacter →</a>
+        </article>
+
+        <article class="card post">
+          <h3>Construire une ligne éditoriale en 60 minutes</h3>
+          <p>Une méthode rapide : objectifs, rubriques, tonalité et idées de contenus.</p>
+          <a class="read" href="#contact">Me contacter →</a>
+        </article>
+
+        <article class="card post">
+          <h3>7 erreurs fréquentes sur les réseaux</h3>
+          <p>Ce qui freine la visibilité et comment corriger sans tout refaire.</p>
+          <a class="read" href="#contact">Me contacter →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="pill" style="background:rgba(247,246,242,.6)"><span class="dot"></span> Contact</p>
+          <h2>Travaillons ensemble</h2>
+        </div>
+        <p class="subhead">Tu peux envoyer un message ici, ou passer par email.</p>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <p style="margin:0; color:var(--text); max-width:90ch">
+          Explique ton activité, tes objectifs et le réseau prioritaire. Je réponds avec une première recommandation
+          et une proposition de collaboration.
+        </p>
+
+        <form onsubmit="return false" aria-label="Formulaire de contact">
+          <div>
+            <label for="name">Nom / Entreprise</label>
+            <input id="name" name="name" type="text" placeholder="Ton nom ou ton entreprise" autocomplete="name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="ton@email.com" autocomplete="email">
+          </div>
+          <div class="full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Décris brièvement ton besoin."></textarea>
+          </div>
+          <div>
+            <label for="budget">Budget (optionnel)</label>
+            <input id="budget" name="budget" type="text" placeholder="Ex. mission mensuelle / ponctuelle">
+          </div>
+          <div>
+            <label for="timeline">Échéance (optionnel)</label>
+            <input id="timeline" name="timeline" type="text" placeholder="Ex. dès ce mois-ci">
+          </div>
+          <div class="full" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:4px">
+            <a class="cta" href="mailto:j.daniaud@gmail.com">Envoyer par email</a>
+            <a class="cta secondary" href="#portfolio">Voir le portfolio</a>
+          </div>
+        </form>
+
+        <p style="font-size:.95rem; color:var(--text); margin-top:10px">
+          Email : <a href="mailto:j.daniaud@gmail.com" style="color:var(--green); font-weight:600">j.daniaud@gmail.com</a>
+        </p>
+      </div>
+
+      <footer>
+        <div class="wrap">
+          <div class="foot">
+            <div>© <span id="year"></span> Julie Daniaud — Social Media & Community Manager</div>
+            <div class="social" aria-label="Réseaux">
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+
+  burger?.addEventListener('click', () => {
+    const open = menu.style.display === 'block';
+    menu.style.display = open ? 'none' : 'block';
+    burger.setAttribute('aria-expanded', String(!open));
+  });
+
+  menu?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menu.style.display = 'none';
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+</body>
+</html>
